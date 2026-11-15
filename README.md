@@ -19,13 +19,13 @@ The reproduction compares the feature coverage of MASS-BEAM-1000 against the BP-
 - Architecture: x86_64
 - CPU: Intel Xeon W3-2435
 - Logical CPU Cores: 16
-- RAM: 62 GiB (~66.6 GB)
+- RAM: 62 GiB 
 - GPU: NVIDIA RTX 4500 Ada Generation
 - GPU Memory: 24 GiB
 
 3. Hardware Requirements
 
-The authors don't mention minimum hardware requirements. According to them, the  MASS-BEAM algorithm doesn't require a special GPU environment. 
+    The authors don't mention minimum hardware requirements. According to them, the  MASS-BEAM algorithm doesn't require a special GPU environment. 
 
 4. Software versions: 
 The versions have been tested and verified sucessfully. 
@@ -45,22 +45,23 @@ All computational work is performed on a FIDS Linux workstation at the Universit
 
 1. Clone the authors' implementation and this repository into the same directory:
 
-`git clone https://github.com/elkebir-group/MASS.git`
+    `git clone https://github.com/elkebir-group/MASS.git`
 
-`git clone https://github.com/jakobtitz/mass-reproduction.git`
+    `git clone https://github.com/jakobtitz/mass-reproduction.git`
 
-`cd mass-reproduction`
+    `cd mass-reproduction`
 
-MASS implementation commit: **b61fb1ed07783613c3ceeec5fe06e000700d17ae**
+    MASS implementation commit: **b61fb1ed07783613c3ceeec5fe06e000700d17ae**
 
 2. Create and activate the virtual environment
-The environment.yml specifies Python 3.9 and the required dependencies based on the authors' requirements.txt.
 
-`conda env create -f environment.yml`
+    The environment.yml specifies Python 3.9 and the required dependencies based on the authors' requirements.txt.
 
-`conda activate mass`
+    `conda env create -f environment.yml`
 
-`cd ../MASS`
+    `conda activate mass`
+
+    `cd ../MASS`
 
 
 ### Initial Test

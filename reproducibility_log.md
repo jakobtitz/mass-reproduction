@@ -4,10 +4,11 @@
    - Connected via VPN and SSH with bs203.ur.de
    - Tried creating a new folder with my username inside /localtmp
    - Couldn't find that folder the next day anymore (tried finding with sudo, got a message that my rights weren't sufficient and an administrator has been informed)
-   - Created a folder then under Home/tij29772/Dokumente/Reproducible_DS/ and cloned my git repo in there
+   - Created a folder then under Home/tij29772/Dokumente/Reproducible_DS/ 
    - Tried installing conda with apt, didn't work (tried sudo here as well)
    - Installed anacoda using "wget https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.shc"
    - Received error message:
+
      `[PYI-2055142:ERROR] Failed to extract libssl.so.3: failed to open target file!`
      `fopen: Disk quota exceeded`
    - Decided to go with miniconda instead as its installation package is way smaller and it suffices the requirements: `wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh`
@@ -17,7 +18,8 @@
    - Cloned MASS Repo containing software dependencies and the MASS algorithm: `git clone https://github.com/elkebir-group/MASS.git`
    - Created and activated conda environment:
      - `conda create -n mass python=3.9 -y`
-     - for some reason, there was a lock issue (I assume it has to with locking not permitted)
+     - for some reason, there was a lock issue (I assume it has to with locking not being permitted on the FIDS workstations)
+
        `Collecting package metadata (repodata.json): failed`
        `LockError: Failed to acquire lock.`
      - Miniconda has a ["no lock installation"] (https://docs.conda.io/projects/conda/en/stable/commands/create.html), so I tried installing without using a lock: `conda create -n mass python=3.9 -y --no-lock`
@@ -50,15 +52,15 @@
 
 5. Inspecting software and hardware specifications
 
-  - Inspected Operating System specifications: 
-    ```
-    hostname
-    cat /etc/os-release
-    uname -r
-    ```
+    - Inspected Operating System specifications: 
+      ```
+      hostname
+      cat /etc/os-release
+      uname -r
+      ```
 
-  - Inspected CPU: `lscpu | grep -E "Model name|CPU\(s\):|Architecture:"`
-  - Inspected RAM: `free -h `
-  - Inspected GPU: `nvidia-smi`
+    - Inspected CPU: `lscpu | grep -E "Model name|CPU\(s\):|Architecture:"`
+    - Inspected RAM: `free -h `
+    - Inspected GPU: `nvidia-smi`
 
 
