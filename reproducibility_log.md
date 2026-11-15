@@ -35,14 +35,6 @@
 
    ```
 
-     | Expected version | Installed version |
-     | ---------------- | ----------------- |
-     | Python ≥ 3.7     | Python 3.9.5      |
-     | NumPy ≥ 1.19.0   | 2.0.2             |
-     | pandas ≥ 1.3.0   | 2.3.3             |
-     | gurobipy ≥ 9.0.0 | -                 |
-     | psutil ≥ 5.8.0   | 7.2.2             |
-
 4. Running an examplary experiment
    - Using the authors command from the README
 

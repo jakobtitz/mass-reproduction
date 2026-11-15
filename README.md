@@ -27,6 +27,17 @@ The reproduction compares the feature coverage of MASS-BEAM-1000 against the BP-
 
 The authors don't mention minimum hardware requirements. According to them, the  MASS-BEAM algorithm doesn't require a special GPU environment. 
 
+4. Software versions: 
+The versions have been tested and verified sucessfully. 
+
+     | Expected version | Installed version |
+     | ---------------- | ----------------- |
+     | Python ≥ 3.7     | Python 3.9.5      |
+     | NumPy ≥ 1.19.0   | 2.0.2             |
+     | pandas ≥ 1.3.0   | 2.3.3             |
+     | gurobipy ≥ 9.0.0 | -                 |
+     | psutil ≥ 5.8.0   | 7.2.2             |
+
 
 ### Installation
 
@@ -39,6 +50,8 @@ All computational work is performed on a FIDS Linux workstation at the Universit
 `git clone https://github.com/jakobtitz/mass-reproduction.git`
 
 `cd mass-reproduction`
+
+MASS implementation commit: **b61fb1ed07783613c3ceeec5fe06e000700d17ae**
 
 2. Create and activate the virtual environment
 The environment.yml specifies Python 3.9 and the required dependencies based on the authors' requirements.txt.
