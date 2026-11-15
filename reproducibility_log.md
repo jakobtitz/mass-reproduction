@@ -6,7 +6,7 @@
    - Couldn't find that folder the next day anymore (tried finding with sudo, got a message that my rights weren't sufficient and an administrator has been informed)
    - Created a folder then under Home/tij29772/Dokumente/Reproducible_DS/ 
    - Tried installing conda with apt, didn't work (tried sudo here as well)
-   - Installed anacoda using "wget https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.shc"
+   - Installed anacoda using "wget https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh"
    - Received error message:
 
      `[PYI-2055142:ERROR] Failed to extract libssl.so.3: failed to open target file!`
@@ -40,7 +40,8 @@
 4. Running an examplary experiment
    - Using the authors command from the README
 
-   ```python src/MASS.py \
+   ```
+   python src/MASS.py \
    --input data/example_input.fasta \
    --tau 2 \
    --algorithm mstp_beam \
