@@ -22,4 +22,30 @@
        `LockError: Failed to acquire lock.`
      - Miniconda has a ["no lock installation"] (https://docs.conda.io/projects/conda/en/stable/commands/create.html), so I tried installing without using a lock: `conda create -n mass python=3.9 -y --no-lock`
      - Now it worked, so I activated using: `conda activate mass` and verified the correct pyton version `python --version`
-   -
+3. Installing software dependencies
+   - `python -m pip install -r requirements.txt`
+   - Inspected package versions: the authors mentioned to grab a gurobi license but as Gurobi is only used for running MASS ILP and as we only run MASS MSTP-BEAM, we don't need to check that package
+
+     | Expected version | Installed version |
+     | ---------------- | ----------------- |
+     | Python ≥ 3.7     | Python 3.9.5      |
+     | NumPy ≥ 1.19.0   | 2.0.2             |
+     | pandas ≥ 1.3.0   | 2.3.3             |
+     | gurobipy ≥ 9.0.0 | -                 |
+     | psutil ≥ 5.8.0   | 7.2.2             |
+
+4. Running an examplary experiment
+   - Using the authors command from the README
+
+   ```python src/MASS.py \
+   --input data/example_input.fasta \
+   --tau 2 \
+   --algorithm mstp_beam \
+   --beam-value 1000 \
+   --output test_outputs/test_beam1000.csv
+   ```
+
+   - According to the README, the output csv should contain a row "status" = "SUCCESS" which I could identify in this case (see test-output/test_beam1000.csv)
+
+5. Inspecting software and hardware specifications
+
