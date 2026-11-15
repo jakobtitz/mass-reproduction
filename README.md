@@ -6,6 +6,28 @@ This project aims to reproduce Figures 3c and 3d from [Summarizing RNA Structura
 
 The reproduction compares the feature coverage of MASS-BEAM-1000 against the BP-dist + Ward baseline on 128 RNA structural ensembles from the provided CoDNaS-RNA dataset.
 
+### Operating System and Hardware Specifications
+
+1. Operating System: 
+
+- Name: bs203
+- Linux Distribution: Debian
+- Kernel version: 6.1.0-54-amd64
+
+2. Hardware Specifications: 
+
+- Architecture: x86_64
+- CPU: Intel Xeon W3-2435
+- Logical CPU Cores: 16
+- RAM: 62 GiB (~66.6 GB)
+- GPU: NVIDIA RTX 4500 Ada Generation
+- GPU Memory: 24 GiB
+
+3. Hardware Requirements
+
+The authors don't mention minimum hardware requirements. According to them, the  MASS-BEAM algorithm doesn't require a special GPU environment. 
+
+
 ### Installation
 
 All computational work is performed on a FIDS Linux workstation at the University of Regensburg. Conda is required to set up the computational environment.
@@ -15,14 +37,17 @@ All computational work is performed on a FIDS Linux workstation at the Universit
 `git clone https://github.com/elkebir-group/MASS.git`
 
 `git clone https://github.com/jakobtitz/mass-reproduction.git`
+
 `cd mass-reproduction`
 
 2. Create and activate the virtual environment
 The environment.yml specifies Python 3.9 and the required dependencies based on the authors' requirements.txt.
 
-conda env create -f environment.yml
-conda activate mass
-cd ../MASS
+`conda env create -f environment.yml`
+
+`conda activate mass`
+
+`cd ../MASS`
 
 
 ### Initial Test
@@ -41,7 +66,7 @@ python src/MASS.py \
 
 ```
 
-The results are then saved in test_outputs/test_beam1000.csv. The result was successful if the column "status" contains a "SUCCESS".
+The results are then saved in test_outputs/. The result was successful if the column "status" contains a "SUCCESS".
 
 ### Current Project Status
 

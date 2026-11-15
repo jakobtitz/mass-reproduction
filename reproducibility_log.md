@@ -26,6 +26,15 @@
    - `python -m pip install -r requirements.txt`
    - Inspected package versions: the authors mentioned to grab a gurobi license but as Gurobi is only used for running MASS ILP and as we only run MASS MSTP-BEAM, we don't need to check that package
 
+   ```
+   python --version            
+   python -c "import numpy; print(numpy.__version__)"
+   python -c "import pandas; print(pandas.__version__)"
+   python -c "import gurobipy; print(gurobipy.gurobi.version())"
+   python -c "import psutil; print(psutil.__version__)"
+
+   ```
+
      | Expected version | Installed version |
      | ---------------- | ----------------- |
      | Python ≥ 3.7     | Python 3.9.5      |
@@ -45,7 +54,19 @@
    --output test_outputs/test_beam1000.csv
    ```
 
-   - According to the README, the output csv should contain a row "status" = "SUCCESS" which I could identify in this case (see test-output/test_beam1000.csv)
+   - According to the README, the output csv should contain a row "status" = "SUCCESS" which I could identify in this case (see test-output/test_beam1000.csv). Alternatively, one can also take a look at the .log file (see also test_output/test_beam1000.log). 
 
 5. Inspecting software and hardware specifications
+
+  - Inspected Operating System specifications: 
+    ```
+    hostname
+    cat /etc/os-release
+    uname -r
+    ```
+
+  - Inspected CPU: `lscpu | grep -E "Model name|CPU\(s\):|Architecture:"`
+  - Inspected RAM: `free -h `
+  - Inspected GPU: `nvidia-smi`
+
 

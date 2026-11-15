@@ -1,0 +1,18 @@
+Tau values to test: [2]
+Algorithm: MSTP_BEAM
+  MSTP-BEAM: Beam values=[1000]
+Analyzing: example_input.fasta
+tau=2:     ✅ MSTP-BEAM-1000 algorithm (tau=2): SUCCESS, 0.138s
+
+Summary:
+  MSTP-BEAM: 1/1 successful, 0.14s total
+
+✅ Results saved incrementally to: test_outputs/test_beam1000.csv
+   Total experiments: 1
+   Tau range: 2 - 2
+   Unique tau values: 1
+   Average total features per file: 42.0
+   MSTP-BEAM-1000 algorithm success rate: 1/1 (100.0%)
+   MSTP-BEAM-1000 average feature coverage: 64.3%
+
+✅ Analysis completed successfully!
