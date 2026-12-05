@@ -85,3 +85,8 @@ The results are then saved in test_outputs/. The result was successful if the co
 ### Current Project Status
 
 The conda environment has been setup, all all dependencies required for MASS-BEAM-1000 have been installed and the inital test worked successfully.
+
+## Reproduction issues: 
+
+- No jupyter in the as requirements.txt 
+
