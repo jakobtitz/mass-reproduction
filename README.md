@@ -86,7 +86,17 @@ The results are then saved in test_outputs/. The result was successful if the co
 
 The conda environment has been setup, all all dependencies required for MASS-BEAM-1000 have been installed and the inital test worked successfully.
 
-## Reproduction issues: 
+## Reproduction
 
-- No jupyter in the as requirements.txt 
+### Reproduction issues: 
+
+1. No jupyter + scipy etc. in the as requirements.txt 
+    - Jupyter, scipy etc. are missing in the MASS-data repo. There's no dedicated requirements.txt or similar and the dependencies and libraries installed with the MASS repo are not sufficient for running the analysis notebook. 
+    - Therefore, I installed manually (see reproducibility_log) the libraries, pinning numpy and pandas to preserve the original versions from the authors requirements.txt
+2. /Figs folder not existent
+    - The authors reference a /Figs folder in their analysis notebook, which was not present in their repo.
+    - I created one manually (see reproducibility_log)
+3. The results from the analysis notebook don't match the authors results. 
+    - 
+
 
