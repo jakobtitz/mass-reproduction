@@ -203,11 +203,77 @@
 7. Reproducing MASS-BEAM-1000
 
 - Switched back to our original mass env: `conda activate mass` and cd'ed into my root directory mass-reproduction in which both repos MASS and MASS-data are present
-- Executed MASS-BEAM-1000 with a beam width of 1000 and tau ranging from 1 to 3 following the code from the authors README 
+- Executed MASS-BEAM-1000 with a beam width of 1000 and tau ranging from 1 to 3 following the code from the authors README
   ```
   python MASS/src/MASS.py     --input MASS-data/data/CoDNaS-RNA/Cluster_0_combined_structures_5c33950e78.fasta     --tau-range 1 3     --algorithm mstp_beam     --beam-value 1000     --output results/mass_pilot_standard/Cluster_0_combined_structures_5c33950e78_mstp_beam1000_tau_1_to_3.csv
   ```
 - Compared the generated CSV with the original and obtained identical numerical results
 - Created a script (see scripts/run_mass_beam.py) that automates running the experiments using the tau ranges extracted from the authors result filenames
 - Executed the script using `python scripts/run_mass_beam.py` while at the same time keeping track of the storage use with `quota -s`
-- 
+- Verified that all results executed successfully: 128 RAN ensembles, 933 individual experiments (all returned Status SUCCESS) and no missing weighted feature coverage values
+
+  ```
+  # in the terminal
+  python - <<'PY'
+  import pandas as pd
+  from pathlib import Path
+
+  files = sorted(Path("results/mass_reproduced").glob("*.csv"))
+  df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+
+  print("Number of CSV files:", len(files))
+  print("Total experiments:", len(df))
+
+  print("\nExperiment statuses:")
+  print(df["status"].value_counts(dropna=False))
+
+  print("\nMissing weighted coverage values:")
+  print(df["feature_coverage_percent_weighted"].isna().sum())
+  PY
+  ```
+
+- Created a script (see scripts/compare_mass_results.py and results/mass_comparion.csv) to compare the numerical results of all experiments with the ones from the authors and obtained the following results after running `python scripts/compare_mass_results.py`
+  | Metric | Identical results | Deviating results |
+  | --------------------------- | ----------------: | ----------------: |
+  | Selected features | 808 | 125 |
+  | Number of clusters | 916 | 17 |
+  | Objective value | 808 | 125 |
+  | Total features | 933 | 0 |
+  | Unweighted feature coverage | 808 | 125 |
+  | Weighted feature coverage | 798 | 135 |
+- Also obtained a mean absolute deviation of 0.302% and a max absolute deviation of 37.014% for weighted feature coverage
+- Identified deviations in weighted feature coverage in 22 of the 128 RNA ensembles, interestingly all of the 125 deviating values were higher than the authors original values
+
+8. Investigating deviations in the MASS-BEAM-1000 result
+
+- Investigated the commit history of the original repo and identified a implementation update on November 5, 2026
+  - [Commit] (https://github.com/elkebir-group/MASS/commit/d1da1d71e592674898926113a027433fa643625e)
+  - Instead of executing beam search once for the max tau value and then taking the solutions for smaller tau values from this computation, now the beam search is executed separately for each tau value
+  - Identified that the commit I used for my reproduction (b61fb1ed07783613c3ceeec5fe06e000700d17ae) was created after this implementation update
+  - Decided to investigate whether the older implementation would yield the authors results
+  - Created a separate working directory using git worktree to preserve the existing MASS installation:
+    `git -C MASS worktree add --detach "$PWD/MASS-old" f36cac69935bd3e67ac7a7162fc4b997057c61af`
+  - Selected the RNA ensemble with the highest absolute deviation in weighted feature coverage (37%)
+  - Created another script (see scripts/run_mass_old_pilot.py) for testing this specific RNA ensemble on the old implementation (preserved original dataset, beam width, tau range etc.)
+    `python scripts/run_mass_old_pilot.py`
+  - Compared results and obtained the exact numerical results from the authors paper
+  - Inferred that the implementation changes from the November commit were responsible for the deviations from the first BEAM-run
+  - Decided to repeat the complete experiments using the older implementation to exactly reproduce the authors results
+  - Unfortunately, the exact commit used by the authors to generate the results is unknown. Therefore, I took the April 2026 commit, assuming that it was closest to the version used by the authors, as the preceding commit was from November 2025 and the paper was published in February 2026
+  - Created a copy of scripts/run_mass_beam.py named scripts/run_mass_beam_old.py (see scripts/), adjusted implementation path and output directory and executed: `python scripts/run_mass_beam_old.py`
+  - Created a copy of scripts/compare_mass_results.py named scripts/compare_mass_results_old.py, adjusted the input directory and output filename and executed: `python scripts/compare_mass_results_old.py`
+  - Obtained the following results:
+    | Metric | Identical (November) | Identical (April) |
+    | --------------------------- | -------------------: | ----------------: |
+    | Selected features | 808 | 906 |
+    | Number of clusters | 916 | 929 |
+    | Objective value | 808 | 906 |
+    | Total features | 933 | 933 |
+    | Unweighted feature coverage | 808 | 906 |
+    | Weighted feature coverage | 798 | 882 |
+  - Reduced number of deviating values from 125 to 27 and number of deviating feature coverage values from 135 to 51
+  - Reduced mean absolute deviation in weighted feature coverage rom 0.302 to 0.075
+  - Reduced number of RNA ensembles with deviating weighted feature coverage values from 22 to 15
+  - The results suggest that the changes introduced in the November commit explain a substantial amount of the previously seen numerical values. However, some numerical deviations remain. Guesses about their reasons might be differences in dependency versions and potentially the uncertainty about the exact commit used by the authors for generating their results
+  - Decided not to further investigate those deviations and continued reproducing Figure 3c and 3d with my own genereated MASS-BEAM results
+  9. Reproducing Figures 3c and 3d
