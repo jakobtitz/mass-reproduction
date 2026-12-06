@@ -111,55 +111,103 @@
 - Ran the notebook again (without having touched the authors code), received first results (see /results) but also warnings about deprecated NumPy and Seaborn functions as well as the Matplotlib layout figure. Didn't do anything about it after short consideration as the notebook still ran successfully.
 
 3. Comparing own results with the published results
- - Compared the generated Figures 3c and 3d with the matching figures in the original paper (Section 5.2)
- - The analysis notebook generates 3 pdfs (see /figures) which differ in the RNAconsensus baseline used but as this was excluded in the CoDNaS-RNA analysis by the authors, I only focused on comparing MASS-BEAM-1000 and BP-dist + Ward. I used the Codas_ILC.pdf as my main reference 
- - Identified several visual differences: 
-   - BP-dist + Ward curve doesn't reach full feature coverage at a relative number of clusters of 1
-   - Coverage curves of the two algorithms intersect, in contrast to the paper
-   - AUC distribution of BP-dist + Ward deviates from the authors results
- - Copied the authors notebook to investigate the numerical deviations with: `cp codnas-rna.ipynb codnas-rna-validation.ipynb`
-   - Added code cells (see first cell in /scripts/deviations_analysis_nb.ipynb) to count number of RNA ensembles and statistics of AUC values
-   - Executed the extended notebook: 
-      ```
-      jupyter nbconvert --to notebook --execute codnas-rna-validation.ipynb --output codnas-rna-validation-executed.ipynb --ExecutePreprocessor.kernel_name=mass --ExecutePreprocessor.timeout=-1
-      ```
-   - Obtained that both methods included all 128 RNA ensembles as well as the following AUC values: 
-      | Method         | Published AUC | Reproduced AUC | Absolute deviation |
-      | -------------- | ------------: | -------------: | -----------------: |
-      | MASS-BEAM-1000 |         0.699 |       0.698911 |           0.000089 |
-      | BP-dist + Ward |         0.646 |       0.683045 |           0.037045 |
-    - Mean AUC of MASS-BEAM-1000 matches the authors results when rounded to three decimales
-    - Mean AUC of BP-dist + Ward is around 5.73% higher than stated in the paper
-    - MASS-BEAM-1000 still achieves higher AUC, but its relative improvement over the baseline decreased from 8.20% to 2.32%
 
-4. Investigating the deviations of the BP-dist + Ward baseline 
-  - As BP-dist + Ward curve doesn't reach full feature coverage, I investigated the coverage values at the number of clusters of 1 (tau = m); see second and third cell in scripts/deviations_analysis_nb.ipynb
-  - When allowed number of clusters = number of input structures => full feature coverage has to be possible as each structure can be assigend to one cluster
-  - Obtained the following results: 
-  | Method         | Endpoint observations | Mean coverage | Minimum coverage | Maximum coverage |
+- Compared the generated Figures 3c and 3d with the matching figures in the original paper (Section 5.2)
+- The analysis notebook generates 3 pdfs (see /figures/first_run_analysis_nb) which differ in the RNAconsensus baseline used but as this was excluded in the CoDNaS-RNA analysis by the authors, I only focused on comparing MASS-BEAM-1000 and BP-dist + Ward. I used the Codas_ILC.pdf as my main reference
+- Identified several visual differences:
+  - BP-dist + Ward curve doesn't reach full feature coverage at a relative number of clusters of 1
+  - Coverage curves of the two algorithms intersect, in contrast to the paper
+  - AUC distribution of BP-dist + Ward deviates from the authors results
+- Copied the authors notebook to investigate the numerical deviations with: `cp codnas-rna.ipynb codnas-rna-validation.ipynb`
+  - Added code cells (see first cell in /scripts/deviations_analysis_nb.ipynb) to count number of RNA ensembles and statistics of AUC values
+  - Executed the extended notebook:
+    ```
+    jupyter nbconvert --to notebook --execute codnas-rna-validation.ipynb --output codnas-rna-validation-executed.ipynb --ExecutePreprocessor.kernel_name=mass --ExecutePreprocessor.timeout=-1
+    ```
+  - Obtained that both methods included all 128 RNA ensembles as well as the following AUC values (see /scripts/codnas-rna-validation-executed.ipynb for results)
+    | Method | Published AUC | Reproduced AUC | Absolute deviation |
+    | -------------- | ------------: | -------------: | -----------------: |
+    | MASS-BEAM-1000 | 0.699 | 0.698911 | 0.000089 |
+    | BP-dist + Ward | 0.646 | 0.683045 | 0.037045 |
+  - Mean AUC of MASS-BEAM-1000 matches the authors results when rounded to three decimales
+  - Mean AUC of BP-dist + Ward is around 5.73% higher than stated in the paper
+  - MASS-BEAM-1000 still achieves higher AUC, but its relative improvement over the baseline decreased from 8.20% to 2.32%
+
+4. Investigating the deviations of the BP-dist + Ward baseline
+
+- As BP-dist + Ward curve doesn't reach full feature coverage, I investigated the coverage values at the number of clusters of 1 (tau = m); see second and third cell in scripts/deviations_analysis_nb.ipynb
+- When allowed number of clusters = number of input structures => full feature coverage has to be possible as each structure can be assigend to one cluster
+- Obtained the following results:
+  | Method | Endpoint observations | Mean coverage | Minimum coverage | Maximum coverage |
   | -------------- | --------------------: | ------------: | ---------------: | ---------------: |
-  | MASS-BEAM-1000 |                   121 |      1.000000 |         1.000000 |         1.000000 |
-  | BP-dist + Ward |                   121 |      0.876413 |         0.104478 |         1.000000 |
-  - Identified 86 RNA ensembles for which BP-dist + Ward doesn't achieve full feature coverage at tau = m as well as the fact that only 121 RNA ensembles were available even though the AUC analysis included 128 ensembles 
-  - Inspected authors implementation of Ward clustering in analysis/utils.py, in particular the function:
-    ```
-    cluster_dotbrackets_by_ward():
-    Z = linkage(X, method="ward", metric="euclidean")
-    labels = fcluster(Z, t=n_clusters, criterion="maxclust")
-    ```
-  - The criterion `maxclust` generates at most the specified number of clusters, whereas the authors mention that they obtained exactly tau clusters (Section 4.4)
-  - Compared the requested and actual number of clusters using the authors original clustering function (see fourth cell in scripts/deviations_analysis_nb.ipynb) and obtained that the actual number frequently differs from the requested number, often by exactly 2 clusters. This could potentially explain the incomplete feature coverage of BP-dist + Ward
-    | Requested clusters | Actual clusters |
-    | -----------------: | --------------: |
-    |                  3 |               1 |
-    |                  4 |               2 |
-    |                  5 |               3 |
-    |                  7 |               5 |
-    |                 25 |              18 |
-5. Investigating a potential SciPy compatibility issue 
-  - Found a reported bug about the behaviour of SciPy's fcluster() function with the `maxclust`criterion: 
-    - [SciPy issue](https://github.com/scipy/scipy/issues/12651)
-    - [Corresponding fix](https://github.com/scipy/scipy/pull/21121)
-  - Bug was fixed in SciPy 1.15.0. This version though requires at least Python 3.10, but the current implementation uses Python 3.9
-  - As the authors don't specify any SciPy version, this could be one reason that contributes to the deviations we observed
-  - Decided to execute the unmodified analysis workflow in another environment with a newer SciPy version
+  | MASS-BEAM-1000 | 121 | 1.000000 | 1.000000 | 1.000000 |
+  | BP-dist + Ward | 121 | 0.876413 | 0.104478 | 1.000000 |
+- Identified 86 RNA ensembles for which BP-dist + Ward doesn't achieve full feature coverage at tau = m as well as the fact that only 121 RNA ensembles were available even though the AUC analysis included 128 ensembles
+- Inspected authors implementation of Ward clustering in analysis/utils.py, in particular the function:
+  ```
+  cluster_dotbrackets_by_ward():
+  Z = linkage(X, method="ward", metric="euclidean")
+  labels = fcluster(Z, t=n_clusters, criterion="maxclust")
+  ```
+- The criterion `maxclust` generates at most the specified number of clusters, whereas the authors mention that they obtained exactly tau clusters (Section 4.4)
+- Compared the requested and actual number of clusters using the authors original clustering function (see fourth cell in scripts/deviations_analysis_nb.ipynb) and obtained that the actual number frequently differs from the requested number, often by exactly 2 clusters. This could potentially explain the incomplete feature coverage of BP-dist + Ward
+  | Requested clusters | Actual clusters |
+  | -----------------: | --------------: |
+  | 3 | 1 |
+  | 4 | 2 |
+  | 5 | 3 |
+  | 7 | 5 |
+  | 25 | 18 |
+
+5. Investigating a potential SciPy compatibility issue
+
+- Found a reported bug about the behaviour of SciPy's fcluster() function with the `maxclust` criterion:
+  - [SciPy issue](https://github.com/scipy/scipy/issues/12651)
+  - [Corresponding fix](https://github.com/scipy/scipy/pull/21121)
+- Bug was fixed in SciPy 1.15.0. This version though requires at least Python 3.10, but the current implementation uses Python 3.9
+- As the authors don't specify any SciPy version, this could be one reason that contributes to the deviations we observed
+- Decided to execute the unmodified analysis workflow in another environment with a newer SciPy version
+- Created a new env: `conda create -n mass-scipy python=3.10 -y --no-lock` and activated it `conda activate mass-scipy`
+- Installed the pinned dependencies and registered the new jupyter kernel
+  ```
+  python -m pip install --no-cache-dir \
+    numpy==2.0.2 \
+    pandas==2.3.3 \
+    matplotlib==3.9.4 \
+    seaborn==0.13.2 \
+    scikit-learn==1.6.1 \
+    scipy==1.15.0 \
+    psutil==7.2.2 \
+    ipykernel==6.30.1 \
+    nbconvert==7.16.6
+  ```
+- Checked versions and whether installation was sucessful and then executed the notebook (see /scripts/notebook-rna-validation-scipy-execution.ipynb)
+- Obtained the following results:
+  | Metric | SciPy 1.13.1 | SciPy 1.15.0 |
+  | ---------------------------------- | -----------: | -----------: |
+  | Mean MASS AUC | 0.698911 | 0.698911 |
+  | Mean Ward AUC | 0.683045 | 0.678670 |
+  | Mean Ward endpoint coverage | 0.876413 | 1.000000 |
+  | Incomplete Ward endpoint ensembles | 86 | 0 |
+- No deviations between requested and actual cluster counts showing that the hypothesis about the compability issue was correct
+- Mean Ward AUC still deviates from the original value of 0.646 and 7 ensembles still lack endpoint observations (needs further investigation)
+
+6. Investigating the AUC devation of Ward
+
+- Investigated the seven missing endpoints and identified that Ward baseline inherits the tested tau values from existing MASS results (see cells 5 and 6 in /scripts/deviations_analysis_nb.ipynb)
+- Compared feature coverage of both methods at tau = 1 when having all 128 ensembles and obtained identical feature coverage (within floating point precision)
+- As both methods achieve identical feature coverage at tau = 1 and at all available tau = m observations, I suspected that the remaining AUC deviations originates from computation processing of Ward partitions
+- The authors may have used different versions of the analysis implementation to generate the results as they've also included the RNAconcensus in their notebook but excluded it from the papers figure
+- Stopped investigating and proceeded with reproducing MASS-Beam-1000 experiments, therefore the remaining AUC deviation is unresolved
+
+7. Reproducing MASS-BEAM-1000
+
+- Switched back to our original mass env: `conda activate mass` and cd'ed into my root directory mass-reproduction in which both repos MASS and MASS-data are present
+- Executed MASS-BEAM-1000 with a beam width of 1000 and tau ranging from 1 to 3 following the code from the authors README 
+  ```
+  python MASS/src/MASS.py     --input MASS-data/data/CoDNaS-RNA/Cluster_0_combined_structures_5c33950e78.fasta     --tau-range 1 3     --algorithm mstp_beam     --beam-value 1000     --output results/mass_pilot_standard/Cluster_0_combined_structures_5c33950e78_mstp_beam1000_tau_1_to_3.csv
+  ```
+- Compared the generated CSV with the original and obtained identical numerical results
+- Created a script (see scripts/run_mass_beam.py) that automates running the experiments using the tau ranges extracted from the authors result filenames
+- Executed the script using `python scripts/run_mass_beam.py` while at the same time keeping track of the storage use with `quota -s`
+- 
