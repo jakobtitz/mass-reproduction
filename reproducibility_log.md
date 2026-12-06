@@ -75,7 +75,7 @@
 
 - Initially wanted to run the VS-Code Extension of Jupyter on the remote server
 - Didn't have enough disk storage, checked with: `quota -s`
-- Identified that I exceeded the limit by 20 MB (Limit: 5120 MB, my quota: 5140 MB)
+- Identified that I exceeded the limit 
 - Freed up space by deleting one of the unnused VC-Code server:
   - checked how much space they obtain: `du -sh ~/.vscode-server/cli/servers/*`
   - checked which one's are active: `ps -u "$USER" -o pid,args | grep vscode-server`
@@ -98,7 +98,7 @@
   - seaborn
   - scipy
   - sklearn
-- Installed all the missing imports while fixing pandas and numpy; they have already been installed with the requirements.txt and used in a initial run, therefore I needed to pin their versions to preserve reproducibility
+- Installed all the missing imports while pinning pandas and numpy; they have already been installed with the requirements.txt and used in a initial run, therefore I needed to pin their versions to preserve reproducibility
   ```
   python -m pip install --no-cache-dir \
   "numpy==2.0.2" "pandas==2.3.3" \
@@ -108,7 +108,7 @@
 - Ran the analysis notebook with the command mentioned above
 - Encountered the error of not having a "/Figs"-folder in the root directory, which is referenced in the notebook as the saving folder
 - Created a directory manually via the CLI: `mkdir -p ../Figs`
-- Ran the notebook again (without having touched the authors code), received first results (see figures/first_run_analysis_nb/) but also warnings about deprecated NumPy and Seaborn functions as well as the Matplotlib layout figure. Didn't do anything about it after short consideration as the notebook still ran successfully.
+- Ran the notebook again, received first results (see figures/first_run_analysis_nb/) but also warnings about deprecated NumPy and Seaborn functions as well as the Matplotlib layout figure. Didn't do anything about it after short consideration as the notebook still ran successfully
 
 3. Comparing own results with the published results
 
@@ -116,27 +116,27 @@
 - The analysis notebook generates 3 pdfs (see /figures/first_run_analysis_nb) which differ in the RNAconsensus baseline used but as this was excluded in the CoDNaS-RNA analysis by the authors, I only focused on comparing MASS-BEAM-1000 and BP-dist + Ward. I used the Codas_ILC.pdf as my main reference
 - Identified several visual differences:
   - BP-dist + Ward curve doesn't reach full feature coverage at a relative number of clusters of 1
-  - Coverage curves of the two algorithms intersect, in contrast to the paper
+  - Coverage curves of the two algorithms intersect, in contrast to the figures from the paper
   - AUC distribution of BP-dist + Ward deviates from the authors results
 - Copied the authors notebook to investigate the numerical deviations with: `cp codnas-rna.ipynb codnas-rna-validation.ipynb`
-  - Added code cells (see first cell in /scripts/deviations_analysis_nb.ipynb) to count number of RNA ensembles and statistics of AUC values
-  - Executed the extended notebook:
-    ```
-    jupyter nbconvert --to notebook --execute codnas-rna-validation.ipynb --output codnas-rna-validation-executed.ipynb --ExecutePreprocessor.kernel_name=mass --ExecutePreprocessor.timeout=-1
-    ```
-  - Obtained that both methods included all 128 RNA ensembles as well as the following AUC values (see /scripts/codnas-rna-validation-executed.ipynb for results)
-    | Method | Published AUC | Reproduced AUC | Absolute deviation |
-    | -------------- | ------------: | -------------: | -----------------: |
-    | MASS-BEAM-1000 | 0.699 | 0.698911 | 0.000089 |
-    | BP-dist + Ward | 0.646 | 0.683045 | 0.037045 |
-  - Mean AUC of MASS-BEAM-1000 matches the authors results when rounded to three decimales
-  - Mean AUC of BP-dist + Ward is around 5.73% higher than stated in the paper
-  - MASS-BEAM-1000 still achieves higher AUC, but its relative improvement over the baseline decreased from 8.20% to 2.32%
+- Added code cells (see first cell in notebooks/deviations_analysis_nb.ipynb) to count number of RNA ensembles and statistics of AUC values
+- Executed the extended notebook:
+  ```
+  jupyter nbconvert --to notebook --execute codnas-rna-validation.ipynb --output codnas-rna-validation-executed.ipynb --ExecutePreprocessor.kernel_name=mass --ExecutePreprocessor.timeout=-1
+  ```
+- Obtained that both methods included all 128 RNA ensembles as well as the following AUC values (see notebooks/codnas-rna-validation-executed.ipynb for results)
+  | Method | Published AUC | Reproduced AUC | Absolute deviation |
+  | -------------- | ------------: | -------------: | -----------------: |
+  | MASS-BEAM-1000 | 0.699 | 0.698911 | 0.000089 |
+  | BP-dist + Ward | 0.646 | 0.683045 | 0.037045 |
+- Mean AUC of MASS-BEAM-1000 matches the authors results when rounded to three decimales
+- Mean AUC of BP-dist + Ward is around 5.73% higher than stated in the paper
+- MASS-BEAM-1000 still achieves higher AUC, but its relative improvement over the baseline decreased from 8.20% to 2.32%
 
 4. Investigating the deviations of the BP-dist + Ward baseline
 
-- As BP-dist + Ward curve doesn't reach full feature coverage, I investigated the coverage values at the relative number of clusters of 1 (tau = m); see second and third cell in scripts/deviations_analysis_nb.ipynb
-- When allowed number of clusters = number of input structures => full feature coverage has to be possible as each structure can be assigend to one cluster
+- As BP-dist + Ward curve doesn't reach full feature coverage, I investigated the coverage values at the relative number of clusters of 1 (tau = m); see second and third cell in notebooks/deviations_analysis_nb.ipynb
+- When allowed number of clusters = number of input structures => full feature coverage has to be possible as each structure can be assigned to one cluster
 - Obtained the following results:
   | Method | Endpoint observations | Mean coverage | Minimum coverage | Maximum coverage |
   | -------------- | --------------------: | ------------: | ---------------: | ---------------: |
@@ -150,7 +150,7 @@
   labels = fcluster(Z, t=n_clusters, criterion="maxclust")
   ```
 - The criterion `maxclust` generates at most the specified number of clusters, whereas the authors mention that they obtained exactly tau clusters (Section 4.4)
-- Compared the requested and actual number of clusters using the authors original clustering function (see fourth cell in scripts/deviations_analysis_nb.ipynb) and obtained that the actual number frequently differs from the requested number, often by exactly 2 clusters. This could potentially explain the incomplete feature coverage of BP-dist + Ward
+- Compared the requested and actual number of clusters using the authors original clustering function (see fourth cell in notebooks/deviations_analysis_nb.ipynb) and obtained that the actual number frequently differs from the requested number, often by exactly 2 clusters. This could potentially explain the incomplete feature coverage of BP-dist + Ward
   | Requested clusters | Actual clusters |
   | -----------------: | --------------: |
   | 3 | 1 |
@@ -181,8 +181,8 @@
     ipykernel==6.30.1 \
     nbconvert==7.16.6
   ```
-- Documented Python version and pinned dependencies of the newly created environment in environment-scipy.yml to allow reproducibility
-- Checked versions and whether installation was sucessful and then executed the notebook (see scripts/codnas-rna-validation-scipy-executed.ipynb)
+- Documented Python version and pinned dependencies of the newly created environment in environment-scipy.yml 
+- Checked versions and whether installation was sucessful and then executed the notebook (see notebooks/codnas-rna-validation-scipy-executed.ipynb)
 - Obtained the following results:
   | Metric | SciPy 1.13.1 | SciPy 1.15.0 |
   | ---------------------------------- | -----------: | -----------: |
@@ -195,7 +195,7 @@
 
 6. Investigating the AUC devation of Ward
 
-- Investigated the seven missing endpoints and identified that Ward baseline inherits the tested tau values from existing MASS results (see cells 5 and 6 in /scripts/deviations_analysis_nb.ipynb)
+- Investigated the seven missing endpoints and identified that Ward baseline inherits the tested tau values from existing MASS results (see cells 5 and 6 in notebooks/deviations_analysis_nb.ipynb)
 - Compared feature coverage of both methods at tau = 1 when having all 128 ensembles and obtained identical feature coverage (within floating point precision)
 - As both methods achieve identical feature coverage at tau = 1 and at all available tau = m observations, I suspected that the remaining AUC deviations originates from computation processing of Ward partitions
 - The authors may have used different versions of the analysis implementation to generate the results as they've also included the RNAconcensus in their notebook but excluded it from the papers figure
@@ -252,7 +252,7 @@
   - Instead of executing beam search once for the max tau value and then taking the solutions for smaller tau values from this computation, now the beam search is executed separately for each tau value
   - Identified that the commit I used for my reproduction (b61fb1ed07783613c3ceeec5fe06e000700d17ae) was created after this implementation update
 - Decided to investigate whether the older implementation would yield the authors results
-- Created a separate working directory using git worktree to preserve the existing MASS installation:
+- Created a separate working directory using git worktree to keep the existing MASS installation:
   `git -C MASS worktree add --detach "$PWD/MASS-old" f36cac69935bd3e67ac7a7162fc4b997057c61af`
 - Selected the RNA ensemble with the highest absolute deviation in weighted feature coverage (37 percentage points)
 - Created another script (see scripts/run_mass_old_pilot.py) for testing this specific RNA ensemble on the old implementation (preserved original dataset, beam width, tau range etc.)
@@ -260,9 +260,9 @@
 - Compared results and obtained the exact numerical results from the authors paper
 - Inferred that the implementation changes from the November commit were responsible for the deviations from the first BEAM-run
 - Decided to repeat the complete experiments using the older implementation to exactly reproduce the authors results
-- Unfortunately, the exact commit used by the authors to generate the results is unknown. Therefore, I took the April 2026 commit, assuming that it was closest to the version used by the authors, as the preceding commit was from November 2025 and the paper was published in February 2026
+- Exact commit used by the authors to generate the results is unknown. Took the April 2026 commit, assuming that it was closest to the version used by the authors, as the preceding commit was from November 2025 and the paper was published in February 2026
 - Created a copy of scripts/run_mass_beam.py named scripts/run_mass_beam_old.py (see scripts/), adjusted implementation path and output directory and executed: `python scripts/run_mass_beam_old.py`
-- Created a copy of scripts/compare_mass_results.py named scripts/compare_mass_results_old.py, adjusted the input directory and output filename and executed: `python scripts/compare_mass_results_old.py`
+- Created a copy of scripts/compare_mass_results.py named scripts/compare_mass_results_old.py (see scripts/), adjusted the input directory and output filename and executed: `python scripts/compare_mass_results_old.py`
 - Obtained the following results:
   | Metric | Identical (November) | Identical (April) |
   | --------------------------- | -------------------: | ----------------: |
@@ -275,7 +275,7 @@
 - Reduced number of deviating objective values from 125 to 27 and number of deviating feature coverage values from 135 to 51
 - Reduced mean absolute deviation in weighted feature coverage rom 0.302 to 0.075 percentage points and the max absolute deviation from 37.014 to 16.355 percentage points
 - Reduced number of RNA ensembles with deviating weighted feature coverage values from 22 to 15
-- The results suggest that the changes introduced in the November commit explain a substantial amount of the previously seen numerical values. However, some numerical deviations remain. Guesses about their reasons might be differences in dependency versions and potentially the uncertainty about the exact commit used by the authors for generating their results
+- Results suggest that the changes introduced in the November commit explain a substantial amount of the previously seen numerical values. However, some numerical deviations remain. Guesses about their reasons might be differences in dependency versions and potentially the uncertainty about the exact commit used by the authors for generating their results
 - Decided not to further investigate those deviations and continued reproducing Figure 3c and 3d with my own genereated MASS-BEAM results
 
 9. Reproducing Figures 3c and 3d
@@ -283,7 +283,7 @@
 - Investigated commit history of MASS-data repo to check whether an older version of the analysis notebook was available that could potentially explain the remaining deviations in the BP-dist + Ward results
 - The repo only contains two commits, of which the first only contains the license, therefore I proceeded with the existing analysis notebook
 - Created a copy of codnas-rna.ipynb (the analysis notebook), codnas-rna-reproduced.ipynb with `cp -n codnas-rna.ipynb codnas-rna-reproduced.ipynb`
-- Modified that notebook to load my generated MASS results from results/mass_old_reproduced/ and save the figures to results/reproduced_mass_analysis_nb/
+- Modified that notebook to load my generated MASS results 
 - Added a function that normalizes NumPy int representations in the generated CSVs to make sure that they are compatible with the authors parsing function. Additionally, added validation checks and CSV exports for the calculated AUC and feature coverage values
 - Switched back to the newer SciPy environment `conda activate mass-scipy` and executed the notebook
   ```
