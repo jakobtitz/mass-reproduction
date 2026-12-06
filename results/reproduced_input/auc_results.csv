@@ -1,0 +1,257 @@
+algorithm,cluster,auc
+MASS-BEAM-1000,Cluster_0_combined_structures_1e6c026d75,0.8914279027782421
+MASS-BEAM-1000,Cluster_0_combined_structures_2d0a3a84d4,0.8595038720644714
+MASS-BEAM-1000,Cluster_0_combined_structures_36e60f8b15,0.8844878048780488
+MASS-BEAM-1000,Cluster_0_combined_structures_3a4b9cb126,0.9126533573028037
+MASS-BEAM-1000,Cluster_0_combined_structures_4154ef2d09,0.8750665698378116
+MASS-BEAM-1000,Cluster_0_combined_structures_4745e648b6,0.722289156626506
+MASS-BEAM-1000,Cluster_0_combined_structures_48c6e51cd7,0.7766439275329904
+MASS-BEAM-1000,Cluster_0_combined_structures_4d3d0ab681,0.896943979599968
+MASS-BEAM-1000,Cluster_0_combined_structures_56ecda794d,0.5834822758415252
+MASS-BEAM-1000,Cluster_0_combined_structures_5c33950e78,0.8193101225016118
+MASS-BEAM-1000,Cluster_0_combined_structures_636ace0617,0.7959894881170019
+MASS-BEAM-1000,Cluster_0_combined_structures_648a2411ff,0.7382315521628497
+MASS-BEAM-1000,Cluster_0_combined_structures_69cb452222,0.8654142581888247
+MASS-BEAM-1000,Cluster_0_combined_structures_6af9feddc6,0.7643080808080808
+MASS-BEAM-1000,Cluster_0_combined_structures_848d94b405,0.7385922330097088
+MASS-BEAM-1000,Cluster_0_combined_structures_905475fdf9,0.7345335911068149
+MASS-BEAM-1000,Cluster_0_combined_structures_988538fa35,0.7441605839416058
+MASS-BEAM-1000,Cluster_0_combined_structures_9d75cd28ea,0.8351070016282858
+MASS-BEAM-1000,Cluster_0_combined_structures_9f04c514d8,0.8391731980943599
+MASS-BEAM-1000,Cluster_0_combined_structures_a15ec0d057,0.6815976331360947
+MASS-BEAM-1000,Cluster_0_combined_structures_a176a9cc7e,0.7400557846228474
+MASS-BEAM-1000,Cluster_0_combined_structures_a4cc423ea2,0.8201032591158437
+MASS-BEAM-1000,Cluster_0_combined_structures_b233ad3810,0.9025652058106419
+MASS-BEAM-1000,Cluster_0_combined_structures_bc4a03a6ac,0.9064731080437887
+MASS-BEAM-1000,Cluster_0_combined_structures_d6a1120b83,0.7381699661999035
+MASS-BEAM-1000,Cluster_0_combined_structures_d9a66cca18,0.930338587070228
+MASS-BEAM-1000,Cluster_0_combined_structures_e0bc855c77,0.8876011107086805
+MASS-BEAM-1000,Cluster_0_combined_structures_f50ff42b97,0.6325074217857958
+MASS-BEAM-1000,Cluster_0_combined_structures_f5837e6ab6,0.8849807735806378
+MASS-BEAM-1000,Cluster_10_combined_structures_9ea2d8aa64,0.6732414448669202
+MASS-BEAM-1000,Cluster_11_combined_structures_16db888c95,0.6326690254410667
+MASS-BEAM-1000,Cluster_11_combined_structures_2ddd75267d,0.8908449491354168
+MASS-BEAM-1000,Cluster_11_combined_structures_39bd8e3429,0.9191358885017422
+MASS-BEAM-1000,Cluster_11_combined_structures_6031096e10,0.5656022924982089
+MASS-BEAM-1000,Cluster_11_combined_structures_a19477a4ac,0.6375508380938948
+MASS-BEAM-1000,Cluster_12_combined_structures_5d34c3db6e,0.825971495949964
+MASS-BEAM-1000,Cluster_12_combined_structures_682f795316,0.8733252007725932
+MASS-BEAM-1000,Cluster_12_combined_structures_79b0eb0b9c,0.8273318200577796
+MASS-BEAM-1000,Cluster_12_combined_structures_7a09d064b9,0.8557624589674724
+MASS-BEAM-1000,Cluster_12_combined_structures_bc2f53c26a,0.6036355051935789
+MASS-BEAM-1000,Cluster_13_combined_structures_39ea447b8e,0.6180945641116371
+MASS-BEAM-1000,Cluster_13_combined_structures_5de1b9acce,0.44136623132869324
+MASS-BEAM-1000,Cluster_13_combined_structures_7721b12e4d,0.7030353454211614
+MASS-BEAM-1000,Cluster_13_combined_structures_7b52d18ecb,0.5899453132495444
+MASS-BEAM-1000,Cluster_13_combined_structures_9ad27f7fcc,0.7246009436803534
+MASS-BEAM-1000,Cluster_13_combined_structures_c43cdcfcfa,0.42481737148984655
+MASS-BEAM-1000,Cluster_13_combined_structures_c7b43226d0,0.7843853284965739
+MASS-BEAM-1000,Cluster_14_combined_structures_55ea58b35b,0.4981790916880891
+MASS-BEAM-1000,Cluster_14_combined_structures_cbd9e7ef6e,0.6740506329113924
+MASS-BEAM-1000,Cluster_15_combined_structures_7e9eff2a16,0.45361417397040804
+MASS-BEAM-1000,Cluster_15_combined_structures_8760179a7b,0.9148715524034673
+MASS-BEAM-1000,Cluster_15_combined_structures_937097445b,0.794187221331459
+MASS-BEAM-1000,Cluster_15_combined_structures_ef4a449888,0.8687318553708102
+MASS-BEAM-1000,Cluster_1_combined_structures_2bd8fd22c6,0.6504065040650406
+MASS-BEAM-1000,Cluster_1_combined_structures_34667cfe87,0.42205638474295193
+MASS-BEAM-1000,Cluster_1_combined_structures_4eb46d9712,0.6477272727272727
+MASS-BEAM-1000,Cluster_1_combined_structures_60dfb4c806,0.6608163265306123
+MASS-BEAM-1000,Cluster_1_combined_structures_617f5f7927,0.6699999999999999
+MASS-BEAM-1000,Cluster_1_combined_structures_6693d4f408,0.6127026899257789
+MASS-BEAM-1000,Cluster_1_combined_structures_6d2c66e442,0.6309523809523809
+MASS-BEAM-1000,Cluster_1_combined_structures_6ecaf0b334,0.5914634146341464
+MASS-BEAM-1000,Cluster_1_combined_structures_711503220b,0.7125850340136054
+MASS-BEAM-1000,Cluster_1_combined_structures_912821df9c,0.44972067039106145
+MASS-BEAM-1000,Cluster_1_combined_structures_b580a55a8d,0.37578616352201255
+MASS-BEAM-1000,Cluster_1_combined_structures_ba694bb260,0.3874521072796935
+MASS-BEAM-1000,Cluster_1_combined_structures_bcab3c12ff,0.25
+MASS-BEAM-1000,Cluster_1_combined_structures_ce6b9ba19b,0.49603174603174605
+MASS-BEAM-1000,Cluster_1_combined_structures_d6c674a1e2,0.619298245614035
+MASS-BEAM-1000,Cluster_1_combined_structures_e26ee3dafd,0.6233333333333333
+MASS-BEAM-1000,Cluster_1_combined_structures_e94b569235,0.7191780821917809
+MASS-BEAM-1000,Cluster_1_combined_structures_f8beb8bd55,0.494949494949495
+MASS-BEAM-1000,Cluster_2_combined_structures_38ed2396cf,0.5674778761061947
+MASS-BEAM-1000,Cluster_2_combined_structures_50231b7c62,0.7042483660130718
+MASS-BEAM-1000,Cluster_2_combined_structures_52aa1f20e6,0.42440041710114706
+MASS-BEAM-1000,Cluster_2_combined_structures_58b0fdf079,0.6740506329113924
+MASS-BEAM-1000,Cluster_2_combined_structures_6f54ce1a95,0.5196969696969698
+MASS-BEAM-1000,Cluster_2_combined_structures_a294109963,0.594392523364486
+MASS-BEAM-1000,Cluster_2_combined_structures_e89377f731,0.6348484848484848
+MASS-BEAM-1000,Cluster_2_combined_structures_fa41266c2e,0.6348484848484848
+MASS-BEAM-1000,Cluster_3_combined_structures_9a1a0e951e,0.6935897435897436
+MASS-BEAM-1000,Cluster_3_combined_structures_e1dfaefff5,0.7487425697302241
+MASS-BEAM-1000,Cluster_3_combined_structures_e27dee3430,0.7432336182336183
+MASS-BEAM-1000,Cluster_3_combined_structures_e2ea23ed1a,0.7063492063492064
+MASS-BEAM-1000,Cluster_423_combined_structures_d3283e2888,0.39375
+MASS-BEAM-1000,Cluster_450_combined_structures_3bbc7e43b3,0.5777777777777777
+MASS-BEAM-1000,Cluster_464_combined_structures_d08cb3aca0,0.5166666666666666
+MASS-BEAM-1000,Cluster_485_combined_structures_5b89f7af7a,0.7153846153846154
+MASS-BEAM-1000,Cluster_4_combined_structures_0205fe547a,0.8105770865204829
+MASS-BEAM-1000,Cluster_4_combined_structures_04b3b703bc,0.5979263581171648
+MASS-BEAM-1000,Cluster_4_combined_structures_04c1d9ef27,0.8740986620365644
+MASS-BEAM-1000,Cluster_4_combined_structures_1243a101c5,0.5032287738018582
+MASS-BEAM-1000,Cluster_4_combined_structures_38e2533e90,0.6102979842243645
+MASS-BEAM-1000,Cluster_4_combined_structures_3b7e20e768,0.8379842010088513
+MASS-BEAM-1000,Cluster_4_combined_structures_3d6191c29e,0.6445783889466887
+MASS-BEAM-1000,Cluster_4_combined_structures_45116f3a52,0.8525782504012841
+MASS-BEAM-1000,Cluster_4_combined_structures_4e43002b25,0.748127709893575
+MASS-BEAM-1000,Cluster_4_combined_structures_59b51381bb,0.8811454060037768
+MASS-BEAM-1000,Cluster_4_combined_structures_5f0b7577f7,0.7450567942785022
+MASS-BEAM-1000,Cluster_4_combined_structures_626e18eb19,0.7479650851451216
+MASS-BEAM-1000,Cluster_4_combined_structures_7eb9cdd076,0.6184519811954332
+MASS-BEAM-1000,Cluster_4_combined_structures_84ff67b9f0,0.7270428802588997
+MASS-BEAM-1000,Cluster_4_combined_structures_9535d95d40,0.8907295445384926
+MASS-BEAM-1000,Cluster_4_combined_structures_9f94375ed5,0.5164015774765598
+MASS-BEAM-1000,Cluster_4_combined_structures_a5a608e4ff,0.6904747162022703
+MASS-BEAM-1000,Cluster_4_combined_structures_cb3fa31c78,0.6634811788736504
+MASS-BEAM-1000,Cluster_4_combined_structures_d15b208f49,0.6807664018829068
+MASS-BEAM-1000,Cluster_4_combined_structures_e0570c2581,0.6019095522122319
+MASS-BEAM-1000,Cluster_4_combined_structures_e49b2cd43d,0.7485652797704447
+MASS-BEAM-1000,Cluster_4_combined_structures_eeaa8852d7,0.7731715823037066
+MASS-BEAM-1000,Cluster_62_combined_structures_6c5473e18c,0.6104651162790697
+MASS-BEAM-1000,Cluster_64_combined_structures_99b9f558a0,0.578030303030303
+MASS-BEAM-1000,Cluster_6_combined_structures_018ba4fae4,0.7957264957264958
+MASS-BEAM-1000,Cluster_6_combined_structures_024399b30b,0.7797319932998326
+MASS-BEAM-1000,Cluster_6_combined_structures_31fbf3d33c,0.6538065843621399
+MASS-BEAM-1000,Cluster_6_combined_structures_5645542c04,0.7693584070796461
+MASS-BEAM-1000,Cluster_6_combined_structures_d1826048af,0.6695804195804195
+MASS-BEAM-1000,Cluster_7_combined_structures_24cda0acee,0.6631012169209968
+MASS-BEAM-1000,Cluster_7_combined_structures_27aff20bfd,0.8762199312714777
+MASS-BEAM-1000,Cluster_7_combined_structures_35861e7f60,0.720965250965251
+MASS-BEAM-1000,Cluster_7_combined_structures_40b53ef5d6,0.8666723591582702
+MASS-BEAM-1000,Cluster_7_combined_structures_8f93a200ef,0.8005500101853738
+MASS-BEAM-1000,Cluster_7_combined_structures_a5ca52121c,0.8446086858495617
+MASS-BEAM-1000,Cluster_7_combined_structures_c176d019ea,0.7968821119708693
+MASS-BEAM-1000,Cluster_7_combined_structures_cd9bd206b1,0.8282760139879395
+MASS-BEAM-1000,Cluster_8_combined_structures_e1dfaefff5,0.8012540894220284
+MASS-BEAM-1000,Cluster_8_combined_structures_e2ea23ed1a,0.7065763052208835
+MASS-BEAM-1000,Cluster_9_combined_structures_d39caed06a,0.25
+MASS-BEAM-1000,Cluster_9_combined_structures_e03be21675,0.635678391959799
+BP-dist + Ward,Cluster_0_combined_structures_1e6c026d75,0.8863795927919494
+BP-dist + Ward,Cluster_0_combined_structures_2d0a3a84d4,0.8543411194358749
+BP-dist + Ward,Cluster_0_combined_structures_36e60f8b15,0.8837073170731707
+BP-dist + Ward,Cluster_0_combined_structures_3a4b9cb126,0.8829911376036838
+BP-dist + Ward,Cluster_0_combined_structures_4154ef2d09,0.8755022996853062
+BP-dist + Ward,Cluster_0_combined_structures_4745e648b6,0.722289156626506
+BP-dist + Ward,Cluster_0_combined_structures_48c6e51cd7,0.7766439275329904
+BP-dist + Ward,Cluster_0_combined_structures_4d3d0ab681,0.8954299147342418
+BP-dist + Ward,Cluster_0_combined_structures_56ecda794d,0.6262287756925826
+BP-dist + Ward,Cluster_0_combined_structures_5c33950e78,0.819310122501612
+BP-dist + Ward,Cluster_0_combined_structures_636ace0617,0.7959894881170019
+BP-dist + Ward,Cluster_0_combined_structures_648a2411ff,0.7407760814249365
+BP-dist + Ward,Cluster_0_combined_structures_69cb452222,0.8627938342967245
+BP-dist + Ward,Cluster_0_combined_structures_6af9feddc6,0.7406363636363636
+BP-dist + Ward,Cluster_0_combined_structures_848d94b405,0.7385922330097088
+BP-dist + Ward,Cluster_0_combined_structures_905475fdf9,0.7345335911068149
+BP-dist + Ward,Cluster_0_combined_structures_988538fa35,0.7441605839416059
+BP-dist + Ward,Cluster_0_combined_structures_9d75cd28ea,0.8351070016282858
+BP-dist + Ward,Cluster_0_combined_structures_9f04c514d8,0.8354080221300137
+BP-dist + Ward,Cluster_0_combined_structures_a15ec0d057,0.6815976331360947
+BP-dist + Ward,Cluster_0_combined_structures_a176a9cc7e,0.7400557846228475
+BP-dist + Ward,Cluster_0_combined_structures_a4cc423ea2,0.8159083575346886
+BP-dist + Ward,Cluster_0_combined_structures_b233ad3810,0.8988976991005388
+BP-dist + Ward,Cluster_0_combined_structures_bc4a03a6ac,0.8990956687291765
+BP-dist + Ward,Cluster_0_combined_structures_d6a1120b83,0.7381699661999035
+BP-dist + Ward,Cluster_0_combined_structures_d9a66cca18,0.9172797963595787
+BP-dist + Ward,Cluster_0_combined_structures_e0bc855c77,0.8792104310032597
+BP-dist + Ward,Cluster_0_combined_structures_f50ff42b97,0.6325074217857958
+BP-dist + Ward,Cluster_0_combined_structures_f5837e6ab6,0.8834620480175785
+BP-dist + Ward,Cluster_10_combined_structures_9ea2d8aa64,0.6675380228136881
+BP-dist + Ward,Cluster_11_combined_structures_16db888c95,0.6326690254410667
+BP-dist + Ward,Cluster_11_combined_structures_2ddd75267d,0.8584776218798081
+BP-dist + Ward,Cluster_11_combined_structures_39bd8e3429,0.8624878048780488
+BP-dist + Ward,Cluster_11_combined_structures_6031096e10,0.5656022924982089
+BP-dist + Ward,Cluster_11_combined_structures_a19477a4ac,0.6375508380938948
+BP-dist + Ward,Cluster_12_combined_structures_5d34c3db6e,0.8125089715984823
+BP-dist + Ward,Cluster_12_combined_structures_682f795316,0.8376503676595167
+BP-dist + Ward,Cluster_12_combined_structures_79b0eb0b9c,0.8305303342963268
+BP-dist + Ward,Cluster_12_combined_structures_7a09d064b9,0.7952909579230081
+BP-dist + Ward,Cluster_12_combined_structures_bc2f53c26a,0.6036355051935789
+BP-dist + Ward,Cluster_13_combined_structures_39ea447b8e,0.5717750411235307
+BP-dist + Ward,Cluster_13_combined_structures_5de1b9acce,0.44136623132869324
+BP-dist + Ward,Cluster_13_combined_structures_7721b12e4d,0.5661100910412364
+BP-dist + Ward,Cluster_13_combined_structures_7b52d18ecb,0.4834762282713928
+BP-dist + Ward,Cluster_13_combined_structures_9ad27f7fcc,0.7246009436803533
+BP-dist + Ward,Cluster_13_combined_structures_c43cdcfcfa,0.42481737148984655
+BP-dist + Ward,Cluster_13_combined_structures_c7b43226d0,0.6876017734784361
+BP-dist + Ward,Cluster_14_combined_structures_55ea58b35b,0.4105612682090831
+BP-dist + Ward,Cluster_14_combined_structures_cbd9e7ef6e,0.6740506329113923
+BP-dist + Ward,Cluster_15_combined_structures_7e9eff2a16,0.45361417397040804
+BP-dist + Ward,Cluster_15_combined_structures_8760179a7b,0.9033159968479116
+BP-dist + Ward,Cluster_15_combined_structures_937097445b,0.6725043378945288
+BP-dist + Ward,Cluster_15_combined_structures_ef4a449888,0.8263158390830599
+BP-dist + Ward,Cluster_1_combined_structures_2bd8fd22c6,0.6504065040650406
+BP-dist + Ward,Cluster_1_combined_structures_34667cfe87,0.42205638474295193
+BP-dist + Ward,Cluster_1_combined_structures_4eb46d9712,0.6477272727272727
+BP-dist + Ward,Cluster_1_combined_structures_60dfb4c806,0.7310204081632653
+BP-dist + Ward,Cluster_1_combined_structures_617f5f7927,0.6699999999999999
+BP-dist + Ward,Cluster_1_combined_structures_6693d4f408,0.47532264926960716
+BP-dist + Ward,Cluster_1_combined_structures_6d2c66e442,0.6309523809523809
+BP-dist + Ward,Cluster_1_combined_structures_6ecaf0b334,0.5914634146341464
+BP-dist + Ward,Cluster_1_combined_structures_711503220b,0.733843537414966
+BP-dist + Ward,Cluster_1_combined_structures_912821df9c,0.44972067039106145
+BP-dist + Ward,Cluster_1_combined_structures_b580a55a8d,0.37578616352201255
+BP-dist + Ward,Cluster_1_combined_structures_ba694bb260,0.3702107279693487
+BP-dist + Ward,Cluster_1_combined_structures_bcab3c12ff,0.25
+BP-dist + Ward,Cluster_1_combined_structures_ce6b9ba19b,0.49603174603174605
+BP-dist + Ward,Cluster_1_combined_structures_d6c674a1e2,0.6192982456140351
+BP-dist + Ward,Cluster_1_combined_structures_e26ee3dafd,0.6233333333333333
+BP-dist + Ward,Cluster_1_combined_structures_e94b569235,0.7191780821917808
+BP-dist + Ward,Cluster_1_combined_structures_f8beb8bd55,0.4526847421584263
+BP-dist + Ward,Cluster_2_combined_structures_38ed2396cf,0.5033185840707964
+BP-dist + Ward,Cluster_2_combined_structures_50231b7c62,0.7042483660130718
+BP-dist + Ward,Cluster_2_combined_structures_52aa1f20e6,0.4275286757038582
+BP-dist + Ward,Cluster_2_combined_structures_58b0fdf079,0.6740506329113923
+BP-dist + Ward,Cluster_2_combined_structures_6f54ce1a95,0.5196969696969698
+BP-dist + Ward,Cluster_2_combined_structures_a294109963,0.4947663551401869
+BP-dist + Ward,Cluster_2_combined_structures_e89377f731,0.6348484848484848
+BP-dist + Ward,Cluster_2_combined_structures_fa41266c2e,0.6348484848484848
+BP-dist + Ward,Cluster_3_combined_structures_9a1a0e951e,0.6935897435897436
+BP-dist + Ward,Cluster_3_combined_structures_e1dfaefff5,0.7112482853223595
+BP-dist + Ward,Cluster_3_combined_structures_e27dee3430,0.5931267806267807
+BP-dist + Ward,Cluster_3_combined_structures_e2ea23ed1a,0.6074035453597498
+BP-dist + Ward,Cluster_423_combined_structures_d3283e2888,0.2625
+BP-dist + Ward,Cluster_450_combined_structures_3bbc7e43b3,0.4777777777777778
+BP-dist + Ward,Cluster_464_combined_structures_d08cb3aca0,0.5166666666666666
+BP-dist + Ward,Cluster_485_combined_structures_5b89f7af7a,0.6461538461538461
+BP-dist + Ward,Cluster_4_combined_structures_0205fe547a,0.8055095189529151
+BP-dist + Ward,Cluster_4_combined_structures_04b3b703bc,0.5979263581171648
+BP-dist + Ward,Cluster_4_combined_structures_04c1d9ef27,0.8643141660708815
+BP-dist + Ward,Cluster_4_combined_structures_1243a101c5,0.4434734615030816
+BP-dist + Ward,Cluster_4_combined_structures_38e2533e90,0.6102979842243645
+BP-dist + Ward,Cluster_4_combined_structures_3b7e20e768,0.8119444180070429
+BP-dist + Ward,Cluster_4_combined_structures_3d6191c29e,0.6088431014811799
+BP-dist + Ward,Cluster_4_combined_structures_45116f3a52,0.8436998394863563
+BP-dist + Ward,Cluster_4_combined_structures_4e43002b25,0.748127709893575
+BP-dist + Ward,Cluster_4_combined_structures_59b51381bb,0.8811454060037768
+BP-dist + Ward,Cluster_4_combined_structures_5f0b7577f7,0.7450567942785022
+BP-dist + Ward,Cluster_4_combined_structures_626e18eb19,0.7479650851451216
+BP-dist + Ward,Cluster_4_combined_structures_7eb9cdd076,0.6184519811954332
+BP-dist + Ward,Cluster_4_combined_structures_84ff67b9f0,0.6072090749730312
+BP-dist + Ward,Cluster_4_combined_structures_9535d95d40,0.888553002821443
+BP-dist + Ward,Cluster_4_combined_structures_9f94375ed5,0.5164015774765598
+BP-dist + Ward,Cluster_4_combined_structures_a5a608e4ff,0.6603508771929824
+BP-dist + Ward,Cluster_4_combined_structures_cb3fa31c78,0.6634811788736504
+BP-dist + Ward,Cluster_4_combined_structures_d15b208f49,0.7286407766990292
+BP-dist + Ward,Cluster_4_combined_structures_e0570c2581,0.6019095522122317
+BP-dist + Ward,Cluster_4_combined_structures_e49b2cd43d,0.7485652797704447
+BP-dist + Ward,Cluster_4_combined_structures_eeaa8852d7,0.7334346353128736
+BP-dist + Ward,Cluster_62_combined_structures_6c5473e18c,0.6104651162790697
+BP-dist + Ward,Cluster_64_combined_structures_99b9f558a0,0.3674242424242424
+BP-dist + Ward,Cluster_6_combined_structures_018ba4fae4,0.7786324786324785
+BP-dist + Ward,Cluster_6_combined_structures_024399b30b,0.7797319932998326
+BP-dist + Ward,Cluster_6_combined_structures_31fbf3d33c,0.625
+BP-dist + Ward,Cluster_6_combined_structures_5645542c04,0.7394911504424779
+BP-dist + Ward,Cluster_6_combined_structures_d1826048af,0.5737762237762237
+BP-dist + Ward,Cluster_7_combined_structures_24cda0acee,0.7225468418002704
+BP-dist + Ward,Cluster_7_combined_structures_27aff20bfd,0.8734020618556702
+BP-dist + Ward,Cluster_7_combined_structures_35861e7f60,0.7099420849420849
+BP-dist + Ward,Cluster_7_combined_structures_40b53ef5d6,0.8607901178345763
+BP-dist + Ward,Cluster_7_combined_structures_8f93a200ef,0.7999796292523935
+BP-dist + Ward,Cluster_7_combined_structures_a5ca52121c,0.840846320773328
+BP-dist + Ward,Cluster_7_combined_structures_c176d019ea,0.7968821119708694
+BP-dist + Ward,Cluster_7_combined_structures_cd9bd206b1,0.8180741801360245
+BP-dist + Ward,Cluster_8_combined_structures_e1dfaefff5,0.6461286804798255
+BP-dist + Ward,Cluster_8_combined_structures_e2ea23ed1a,0.6503514056224899
+BP-dist + Ward,Cluster_9_combined_structures_d39caed06a,0.25
+BP-dist + Ward,Cluster_9_combined_structures_e03be21675,0.6591289782244556
